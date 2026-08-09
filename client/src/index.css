@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-ink: 11 16 23;
+  --color-surface: 18 25 34;
+  --color-surface2: 26 35 47;
+  --color-line: 40 51 65;
+  --color-muted: 148 161 178;
+  --color-ivory: 237 241 246;
+
+  /* Accent colors used for plain text (prices, badges, status messages).
+     In dark mode the bright brand accents already read fine on a near-black
+     surface, so these match bg-sell/bg-buy/etc. exactly. */
+  --color-sell-fg: 34 211 165;
+  --color-buy-fg: 240 169 58;
+  --color-trade-fg: 167 139 250;
+  --color-danger-fg: 240 98 95;
+
+  --card-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.03) inset, 0 12px 28px -18px rgba(0, 0, 0, 0.6);
+  --focus-ring: 34 211 165;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --color-ink: 241 243 247;
+  --color-surface: 255 255 255;
+  --color-surface2: 246 248 251;
+  --color-line: 222 227 233;
+  --color-muted: 87 100 115;
+  --color-ivory: 17 24 33;
+
+  /* Same hues, deepened so they stay readable as text on a white surface
+     (the bright dark-mode values fail contrast on white). Buttons keep the
+     original bright sell/buy/trade colors regardless of theme, since those
+     always sit on their own solid background. */
+  --color-sell-fg: 4 120 87;
+  --color-buy-fg: 146 64 14;
+  --color-trade-fg: 100 46 199;
+  --color-danger-fg: 185 28 28;
+
+  --card-shadow: 0 1px 2px rgba(15, 23, 32, 0.04), 0 10px 24px -16px rgba(15, 23, 32, 0.16);
+  --focus-ring: 4 120 87;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: rgb(var(--color-ink));
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  background: rgb(var(--color-ink));
+  color: rgb(var(--color-ivory));
+}
+
+/* Every surface that carries a theme color fades between modes instead of
+   snapping, so switching themes feels like one deliberate motion rather
+   than a flicker. */
+body,
+#root,
+aside,
+header,
+nav,
+.card,
+.input,
+.btn,
+.tag {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  #root,
+  aside,
+  header,
+  nav,
+  .card,
+  .input,
+  .btn,
+  .tag {
+    transition: none;
+  }
+}
+
+@layer utilities {
+  .text-ivory {
+    color: rgb(var(--color-ivory));
+  }
+
+  .text-muted {
+    color: rgb(var(--color-muted));
+  }
+
+  .text-sellFg {
+    color: rgb(var(--color-sell-fg));
+  }
+
+  .text-buyFg {
+    color: rgb(var(--color-buy-fg));
+  }
+
+  .text-tradeFg {
+    color: rgb(var(--color-trade-fg));
+  }
+
+  .text-dangerFg {
+    color: rgb(var(--color-danger-fg));
+  }
+}
+
+::selection {
+  background: rgb(var(--color-sell-fg) / 0.28);
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--focus-ring));
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .card {
+    @apply rounded-card p-4;
+    background-color: rgb(var(--color-surface));
+    border: 1px solid rgb(var(--color-line));
+    color: rgb(var(--color-ivory));
+    box-shadow: var(--card-shadow);
+  }
+  .btn {
+    @apply px-4 py-2 rounded-md font-medium text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed active:brightness-95;
+  }
+  .btn-primary {
+    @apply btn bg-sell hover:brightness-110;
+    color: rgb(15 23 32);
+  }
+  .btn-secondary {
+    @apply btn hover:border-muted hover:bg-surface;
+    background-color: rgb(var(--color-surface2));
+    color: rgb(var(--color-ivory));
+    border: 1px solid rgb(var(--color-line));
+  }
+  .btn-buy {
+    @apply btn bg-buy hover:brightness-110;
+    color: rgb(15 23 32);
+  }
+  .btn-trade {
+    @apply btn bg-trade hover:brightness-110;
+    color: rgb(15 23 32);
+  }
+  .input {
+    @apply w-full rounded-md px-3 py-2 text-sm placeholder:text-muted focus:outline-none;
+    background-color: rgb(var(--color-surface2));
+    border: 1px solid rgb(var(--color-line));
+    color: rgb(var(--color-ivory));
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 180ms ease;
+  }
+  .input:focus {
+    border-color: rgb(var(--color-sell-fg));
+    box-shadow: 0 0 0 3px rgb(var(--color-sell-fg) / 0.15);
+  }
+  .label {
+    @apply block text-xs uppercase tracking-wide text-muted mb-1;
+  }
+  .tag {
+    @apply font-mono text-[11px] tracking-wide px-2 py-0.5 rounded-full border;
+  }
+}
